@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Malaysia Smart Converter X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--cyan:#00ffff;
+--purple:#8a2be2;
+--glass:rgba(255,255,255,0.05);
+--border:rgba(255,255,255,0.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+min-height:100vh;
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top left,#00ffff15,#000),
+radial-gradient(circle at bottom right,#ff00ff20,#000),
+#050816;
+
+color:white;
+}
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:30px;
+}
+
+.glass{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border:1px solid var(--border);
+border-radius:25px;
+}
+
+.header{
+padding:30px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:3rem;
+font-weight:700;
+
+background:linear-gradient(
+90deg,
+#00ffff,
+#ff00ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+opacity:.7;
+margin-top:10px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:15px;
+margin-bottom:25px;
+}
+
+.card{
+padding:18px;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px cyan;
+}
+
+.converter{
+padding:25px;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:15px;
+}
+
+@media(max-width:700px){
+.row{
+grid-template-columns:1fr;
+}
+}
+
+input,
+select{
+width:100%;
+padding:14px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.05);
+color:white;
+font-size:16px;
+}
+
+option{
+background:#111;
+}
+
+.result{
+margin-top:20px;
+padding:25px;
+text-align:center;
+font-size:2rem;
+font-weight:700;
+
+border-radius:20px;
+
+background:rgba(0,255,255,.08);
+
+border:1px solid rgba(0,255,255,.2);
+
+box-shadow:
+0 0 20px rgba(0,255,255,.2);
+}
+
+.swap{
+width:60px;
+height:60px;
+border-radius:50%;
+border:none;
+
+background:
+linear-gradient(
+135deg,
+#00ffff,
+#7b61ff
+);
+
+color:white;
+font-size:22px;
+cursor:pointer;
+margin:auto;
+display:block;
+transition:.3s;
+}
+
+.swap:hover{
+transform:rotate(180deg);
+}
+
+.history{
+margin-top:25px;
+padding:20px;
+}
+
+.history h3{
+margin-bottom:15px;
+}
+
+.history-item{
+padding:10px;
+margin-bottom:8px;
+border-radius:10px;
+background:rgba(255,255,255,.05);
+font-size:.8rem;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:25px;
+}
+
+.stat{
+padding:20px;
+text-align:center;
+}
+
+.stat h2{
+color:cyan;
+}
+
+.badge{
+display:inline-block;
+padding:8px 15px;
+border-radius:50px;
+background:rgba(0,255,255,.15);
+margin-top:10px;
+font-size:.8rem;
+}
+
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+<div class="glass header">
+
+<div class="logo">
+MALAYSIA SMART CONVERTER X
+</div>
+
+<div class="subtitle">
+Futuristic AI Conversion System • Standard & Traditional Malaysian Units
+</div>
+
+<div class="badge">
+🇲🇾 Depa • Hasta • Jengkal • Kati • Tahil • Pikul • Relung
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="glass stat">
+<h2 id="counter">0</h2>
+<p>Total Conversions</p>
+</div>
+
+<div class="glass stat">
+<h2>12+</h2>
+<p>Unit Categories</p>
+</div>
+
+<div class="glass stat">
+<h2>2026</h2>
+<p>Future UI</p>
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="glass card">📏 Panjang</div>
+<div class="glass card">⚖️ Berat</div>
+<div class="glass card">🌡️ Suhu</div>
+<div class="glass card">📐 Luas</div>
+<div class="glass card">💧 Isipadu</div>
+<div class="glass card">🇲🇾 Tradisional</div>
+
+</div>
+
+<div class="glass converter">
+
+<div class="row">
+
+<select id="category">
+<option value="length">📏 Panjang</option>
+<option value="weight">⚖️ Berat</option>
+<option value="area">📐 Luas</option>
+<option value="temperature">🌡️ Suhu</option>
+</select>
+
+<input
+type="number"
+id="value"
+placeholder="Masukkan nilai"
+value="1">
+
+</div>
+
+<div class="row">
+
+<select id="fromUnit"></select>
+
+<select id="toUnit"></select>
+
+</div>
+
+<button class="swap" onclick="swapUnits()">
+⇅
+</button>
+
+<div class="result" id="result">
+1 Kilometer
+</div>
+
+</div>
+
+<div class="glass history">
+
+<h3>📜 History</h3>
+
+<div id="historyList"></div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<script>
+
+tsParticles.load("particles",{
+
+background:{
+color:"transparent"
+},
+
+particles:{
+number:{value:80},
+
+color:{
+value:"#00ffff"
+},
+
+links:{
+enable:true,
+distance:120,
+opacity:0.2
+},
+
+move:{
+enable:true,
+speed:1
+},
+
+size:{
+value:2
+}
+}
+});
+
+const units = {
+
+length:{
+Meter:1,
+Kilometer:1000,
+Centimeter:0.01,
+Millimeter:0.001,
+Foot:0.3048,
+Inch:0.0254,
+
+Jengkal:0.23,
+Hasta:0.45,
+Depa:1.8
+},
+
+weight:{
+Kilogram:1,
+Gram:0.001,
+Ton:1000,
+Pound:0.453592,
+
+Tahil:0.0378,
+Kati:0.60479,
+Pikul:60.48
+},
+
+area:{
+"Meter Persegi":1,
+Hektar:10000,
+Ekar:4046.86,
+Relung:2880
+}
+};
+
+let conversionCount = 0;
+
+const category =
+document.getElementById("category");
+
+const fromUnit =
+document.getElementById("fromUnit");
+
+const toUnit =
+document.getElementById("toUnit");
+
+function loadUnits(){
+
+let selected =
+category.value;
+
+fromUnit.innerHTML="";
+toUnit.innerHTML="";
+
+if(selected==="temperature"){
+
+["Celsius","Fahrenheit","Kelvin"]
+.forEach(unit=>{
+
+fromUnit.innerHTML +=
+`<option>${unit}</option>`;
+
+toUnit.innerHTML +=
+`<option>${unit}</option>`;
+});
+
+return;
+}
+
+Object.keys(units[selected]).forEach(unit=>{
+
+fromUnit.innerHTML +=
+`<option>${unit}</option>`;
+
+toUnit.innerHTML +=
+`<option>${unit}</option>`;
+});
+
+}
+
+function convert(){
+
+const value =
+parseFloat(
+document.getElementById("value").value
+) || 0;
+
+const from =
+fromUnit.value;
+
+const to =
+toUnit.value;
+
+let result;
+
+if(category.value==="temperature"){
+
+let celsius;
+
+if(from==="Celsius")
+celsius=value;
+
+else if(from==="Fahrenheit")
+celsius=(value-32)*5/9;
+
+else
+celsius=value-273.15;
+
+if(to==="Celsius")
+result=celsius;
+
+else if(to==="Fahrenheit")
+result=(celsius*9/5)+32;
+
+else
+result=celsius+273.15;
+}
+else{
+
+const base =
+value * units[category.value][from];
+
+result =
+base / units[category.value][to];
+}
+
+document.getElementById("result")
+.innerHTML =
+result.toLocaleString(
+'ms-MY',
+{
+maximumFractionDigits:6
+}
+) + " " + to;
+
+saveHistory(
+value,
+from,
+result,
+to
+);
+
+conversionCount++;
+
+document.getElementById("counter")
+.innerHTML =
+conversionCount;
+}
+
+function saveHistory(v,f,r,t){
+
+const history =
+document.getElementById(
+"historyList"
+);
+
+const item =
+document.createElement("div");
+
+item.className =
+"history-item";
+
+item.innerHTML =
+`${v} ${f} ➜ ${r.toFixed(4)} ${t}`;
+
+history.prepend(item);
+
+if(history.children.length>8){
+history.removeChild(
+history.lastChild
+);
+}
+}
+
+function swapUnits(){
+
+let temp =
+fromUnit.value;
+
+fromUnit.value =
+toUnit.value;
+
+toUnit.value =
+temp;
+
+convert();
+}
+
+category.addEventListener(
+"change",
+()=>{
+loadUnits();
+convert();
+}
+);
+
+document
+.getElementById("value")
+.addEventListener(
+"input",
+convert
+);
+
+fromUnit.addEventListener(
+"change",
+convert
+);
+
+toUnit.addEventListener(
+"change",
+convert
+);
+
+loadUnits();
+
+setTimeout(()=>{
+
+toUnit.selectedIndex=1;
+
+convert();
+
+},100);
+
+</script>
+
+</body>
+</html>
